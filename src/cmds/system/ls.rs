@@ -35,6 +35,9 @@ pub fn run(args: &[String], verbose: u8) -> Result<i32> {
         .collect();
 
     let mut cmd = resolved_command("ls");
+    // Force C locale so date output is always English (e.g. "Apr 21"),
+    // regardless of the user's system locale (e.g. Korean "4월 21", Japanese "4月 21").
+    cmd.env("LC_ALL", "C");
     cmd.arg("-la");
     for flag in &flags {
         if flag.starts_with("--") {
